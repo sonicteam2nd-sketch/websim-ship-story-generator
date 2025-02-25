@@ -22,17 +22,27 @@
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
+        .character-input {
+            margin-bottom: 15px;
+        }
+
+        .character-input label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+
         input[type="text"], textarea {
             width: 100%;
             padding: 10px;
-            margin: 8px 0;
+            margin-bottom: 10px; 
             border: 1px solid #ddd;
             border-radius: 4px;
             box-sizing: border-box;
         }
 
         textarea {
-            resize: vertical; /* Allow vertical resizing */
+            resize: vertical;
             height: 100px;
         }
 
@@ -40,7 +50,7 @@
             background-color: #5cb85c;
             color: white;
             padding: 12px 20px;
-            margin: 8px 0;
+            margin-top: 15px; 
             border: none;
             border-radius: 4px;
             cursor: pointer;
@@ -57,7 +67,9 @@
             border: 1px solid #eee;
             border-radius: 4px;
             background-color: #f9f9f9;
+            line-height: 1.6; 
         }
+
         @media (max-width: 600px) {
             .container {
                 width: 95%;
@@ -68,15 +80,20 @@
 <body>
     <div class="container">
         <h1>Ship Story Generator</h1>
-        <label for="character1">Character 1:</label>
-        <input type="text" id="character1" name="character1" placeholder="Enter character 1">
-        <label for="character1Details">Character 1 Details:</label>
-        <textarea id="character1Details" name="character1Details" placeholder="Enter details about character 1"></textarea>
 
-        <label for="character2">Character 2:</label>
-        <input type="text" id="character2" name="character2" placeholder="Enter character 2">
-        <label for="character2Details">Character 2 Details:</label>
-        <textarea id="character2Details" name="character2Details" placeholder="Enter details about character 2"></textarea>
+        <div class="character-input">
+            <label for="character1">Character 1:</label>
+            <input type="text" id="character1" name="character1" placeholder="Enter character 1">
+            <label for="character1Details">Character 1 Details:</label>
+            <textarea id="character1Details" name="character1Details" placeholder="Enter details about character 1"></textarea>
+        </div>
+
+        <div class="character-input">
+            <label for="character2">Character 2:</label>
+            <input type="text" id="character2" name="character2" placeholder="Enter character 2">
+            <label for="character2Details">Character 2 Details:</label>
+            <textarea id="character2Details" name="character2Details" placeholder="Enter details about character 2"></textarea>
+        </div>
 
         <button onclick="generateStory()">Generate Story</button>
 
