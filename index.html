@@ -1,0 +1,121 @@
+<html>
+<head>
+    <title>Ship Story Generator</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background-color: #f4f4f4;
+        }
+
+        .container {
+            width: 80%;
+            max-width: 600px;
+            padding: 20px;
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+
+        button {
+            background-color: #5cb85c;
+            color: white;
+            padding: 12px 20px;
+            margin: 8px 0;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background-color: #4cae4c;
+        }
+
+        #story {
+            margin-top: 20px;
+            padding: 15px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            background-color: #f9f9f9;
+        }
+        @media (max-width: 600px) {
+            .container {
+                width: 95%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Ship Story Generator</h1>
+        <label for="character1">Character 1:</label>
+        <input type="text" id="character1" name="character1" placeholder="Enter character 1">
+
+        <label for="character2">Character 2:</label>
+        <input type="text" id="character2" name="character2" placeholder="Enter character 2">
+
+        <button onclick="generateStory()">Generate Story</button>
+
+        <div id="story">
+            <!-- Story will be displayed here -->
+        </div>
+    </div>
+
+    <script>
+        async function generateStory() {
+            const character1 = document.getElementById('character1').value;
+            const character2 = document.getElementById('character2').value;
+            const storyDiv = document.getElementById('story');
+
+            if (!character1 || !character2) {
+                storyDiv.textContent = "Please enter both characters.";
+                return;
+            }
+
+            storyDiv.textContent = "Generating story...";
+
+            try {
+                const prompt = `Write a short shipping story about ${character1} and ${character2}. Make it wholesome.`;
+                const completion = await websim.chat.completions.create({
+                    messages: [
+                        {
+                            role: "system",
+                            content: "You are a creative story writer.",
+                        },
+                        {
+                            role: "user",
+                            content: prompt,
+                        }
+                    ],
+                });
+
+                const story = completion.content;
+                storyDiv.textContent = story;
+
+            } catch (error) {
+                console.error("Error generating story:", error);
+                storyDiv.textContent = "Failed to generate story. Please try again.";
+            }
+        }
+    </script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js/v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon='{"version":"2024.11.0","token":"4c6229722a6346bc8eb5cb0e5eae5d41","server_timing":{"name":{"cfCacheStatus":true,"cfEdge":true,"cfExtPri":true,"cfL4":true,"cfOrigin":true,"cfSpeedBrain":true},"location_startswith":null}}' crossorigin="anonymous"></script>
+</body>
+</html>
