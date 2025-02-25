@@ -22,13 +22,18 @@
             box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
         }
 
-        input[type="text"] {
+        input[type="text"], textarea {
             width: 100%;
             padding: 10px;
             margin: 8px 0;
             border: 1px solid #ddd;
             border-radius: 4px;
             box-sizing: border-box;
+        }
+
+        textarea {
+            resize: vertical; /* Allow vertical resizing */
+            height: 100px;
         }
 
         button {
@@ -65,9 +70,13 @@
         <h1>Ship Story Generator</h1>
         <label for="character1">Character 1:</label>
         <input type="text" id="character1" name="character1" placeholder="Enter character 1">
+        <label for="character1Details">Character 1 Details:</label>
+        <textarea id="character1Details" name="character1Details" placeholder="Enter details about character 1"></textarea>
 
         <label for="character2">Character 2:</label>
         <input type="text" id="character2" name="character2" placeholder="Enter character 2">
+        <label for="character2Details">Character 2 Details:</label>
+        <textarea id="character2Details" name="character2Details" placeholder="Enter details about character 2"></textarea>
 
         <button onclick="generateStory()">Generate Story</button>
 
@@ -79,7 +88,9 @@
     <script>
         async function generateStory() {
             const character1 = document.getElementById('character1').value;
+            const character1Details = document.getElementById('character1Details').value;
             const character2 = document.getElementById('character2').value;
+            const character2Details = document.getElementById('character2Details').value;
             const storyDiv = document.getElementById('story');
 
             if (!character1 || !character2) {
@@ -90,7 +101,7 @@
             storyDiv.textContent = "Generating story...";
 
             try {
-                const prompt = `Write a short shipping story about ${character1} and ${character2}. Make it wholesome.`;
+                const prompt = `Write a short shipping story about ${character1} and ${character2}. ${character1} is ${character1Details}. ${character2} is ${character2Details}. Make it wholesome.`;
                 const completion = await websim.chat.completions.create({
                     messages: [
                         {
