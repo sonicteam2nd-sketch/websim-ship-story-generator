@@ -56,10 +56,19 @@
             border-radius: 4px;
             cursor: pointer;
             font-size: 16px;
+            margin-right: 10px;
         }
 
         button:hover {
             background-color: #0288d1; 
+        }
+
+        #saveBtn {
+            background-color: #f06292;
+        }
+
+        #saveBtn:hover {
+            background-color: #e91e63;
         }
 
         #story {
@@ -97,6 +106,7 @@
         </div>
 
         <button onclick="generateStory()">Generate Story</button>
+        <button id="saveBtn" style="display: none;" onclick="saveStoryAsTxt()">Save Story As TXT</button>
 
         <div id="story">
             <!-- Story will be displayed here -->
@@ -110,6 +120,7 @@
             const character2 = document.getElementById('character2').value;
             const character2Details = document.getElementById('character2Details').value;
             const storyDiv = document.getElementById('story');
+            const saveBtn = document.getElementById('saveBtn');
 
             if (!character1 || !character2) {
                 storyDiv.textContent = "Please enter both characters.";
@@ -117,6 +128,7 @@
             }
 
             storyDiv.textContent = "Generating story...";
+            saveBtn.style.display = 'none';
 
             try {
                 const prompt = `Write a short shipping story about ${character1} and ${character2}. ${character1} is ${character1Details}. ${character2} is ${character2Details}. Make it wholesome.`;
@@ -135,11 +147,30 @@
 
                 const story = completion.content;
                 storyDiv.textContent = story;
+                saveBtn.style.display = 'inline-block';
 
             } catch (error) {
                 console.error("Error generating story:", error);
                 storyDiv.textContent = "Failed to generate story. Please try again.";
             }
+        }
+
+        function saveStoryAsTxt() {
+            const storyText = document.getElementById('story').innerText;
+            const character1 = document.getElementById('character1').value;
+            const character2 = document.getElementById('character2').value;
+            
+            if (!storyText || storyText === "Generating story..." || storyText === "Please enter both characters.") return;
+
+            const blob = new Blob([storyText], { type: 'text/plain' });
+            const url = window.URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${character1}_x_${character2}_story.txt`;
+            document.body.appendChild(a);
+            a.click();
+            window.URL.revokeObjectURL(url);
+            document.body.removeChild(a);
         }
     </script>
     <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
